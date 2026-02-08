@@ -1,0 +1,31 @@
+body {
+    background-color: #111;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+}
+
+a {
+    color: cyan;
+    font-size: 20px;
+}
+
+img {
+    border-radius: 10px;
+}
+.email-form{
+display:flex;
+justify-content:center;
+gap:10px;
+flex-wrap:wrap;
+margin-top:20px;
+}
+
+.email-input{
+padding:15px;
+font-size:16px;
+border-radius:8px;
+border:none;
+outline:none;
+width:250px;
+}

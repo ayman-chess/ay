@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موقع أيمن للشطرنج | Ayman Chess</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+/* Reset */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+font-family:'Cairo', sans-serif;
+background: linear-gradient(135deg,#0f172a,#020617);
+color:white;
+min-height:100vh;
+transition: background 0.5s, color 0.5s;
+}
+
+/* Dynamic Dark/Light Chess Board Background */
+body.dark-mode{
+background: url('https://i.ibb.co/0Jr6y8N/dark-chess.jpg') center/cover no-repeat;
+color:#f0f0f0;
+}
+body.light-mode{
+background: url('https://i.ibb.co/7N9rghV/light-chess.jpg') center/cover no-repeat;
+color:black;
+}
+
+/* Header */
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+background:rgba(0,0,0,0.4);
+backdrop-filter:blur(10px);
+transition: background 0.5s;
+}
+.logo{display:flex;align-items:center;gap:15px;}
+.logo img{width:60px;height:60px;border-radius:50%;border:2px solid cyan;box-shadow:0 0 10px cyan;}
+.logo h1{font-size:24px;color:cyan;}
+nav a{
+color:white;text-decoration:none;margin-left:20px;font-size:18px;transition:0.5s; padding:8px 12px;border-radius:5px;
+}
+nav a:hover{background:cyan;color:black;}
+
+/* Hero */
+.hero{display:flex;justify-content:center;align-items:center;text-align:center;padding:80px 20px;}
+.hero-container{max-width:900px;}
+.profile-img{width:180px;height:180px;border-radius:50%;border:4px solid cyan;margin-bottom:20px;box-shadow:0 0 30px cyan;}
+.hero h2{font-size:40px;margin-bottom:10px;}
+.hero p{font-size:18px;color:#cbd5e1;margin-bottom:30px;line-height:1.8;}
+.buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:15px;}
+.btn{padding:15px 30px;font-size:18px;border:none;border-radius:8px;cursor:pointer;transition:0.5s;text-decoration:none;}
+.btn-primary{background:cyan;color:black;}
+.btn-primary:hover{background:white;}
+.btn-secondary{background:transparent;border:2px solid cyan;color:cyan;}
+.btn-secondary:hover{background:cyan;color:black;}
+
+/* Sections */
+.section{padding:60px 20px;text-align:center;}
+.section h2{font-size:32px;margin-bottom:20px;color:cyan;}
+.video-container{display:flex;justify-content:center;}
+iframe{border-radius:12px;box-shadow:0 0 20px rgba(0,255,255,0.3);}
+.email-input{padding:12px;width:250px;border-radius:6px;border:none;margin:10px;}
+footer{text-align:center;padding:20px;background:#020617;color:#94a3b8;margin-top:40px;}
+
+/* Quiz */
+.quiz-container{max-width:600px;margin:0 auto 40px auto;border:2px solid cyan;padding:20px;border-radius:10px;background: rgba(0,255,255,0.1);}
+.quiz-question{margin-bottom:15px;}
+.quiz-options{list-style:none;padding:0;}
+.quiz-options li{margin-bottom:10px;}
+
+/* XP Bar */
+#xp-container{background:rgba(255,255,255,0.2);border-radius:20px;width:100%;height:25px;margin-top:15px;overflow:hidden;}
+#xp-bar{height:100%;width:0%;background:limegreen;border-radius:20px;text-align:center;color:black;font-weight:bold;line-height:25px;transition: width 0.5s;}
+
+/* Openings Table */
+table{width:100%;border-collapse:collapse;margin-bottom:40px;}
+th, td{border:1px solid #333;padding:10px;text-align:center;}
+th{background-color:cyan;color:black;}
+
+/* Animations */
+@keyframes move-piece{0%{transform:translateY(0);}50%{transform:translateY(-20px);}100%{transform:translateY(0);}}
+
+/* Responsive */
+@media(max-width:600px){.hero h2{font-size:28px;} nav{display:none;}}
+</style>
+</head>
+<body class="light-mode">
+
+<!-- Header -->
+<header>
+<div class="logo">
+<img src="./tt.jpg" alt="Logo">
+<h1>Ayman Chess</h1>
+<img src="tt.jpg" width="100">
+</div>
+<nav>
+<a href="#videos">الفيديوهات</a>
+<a href="#play">العب معي</a>
+<a href="#contact">تواصل</a>
+<a href="#quiz-section">اختبار قصير</a>
+<a href="#openings">أفضل افتتاحيات</a>
+<a href="#" id="mode-toggle">Dark / Light Mode</a>
+<a href="https://www.youtube.com/@chessayman-d2t" target="_blank">قناتي</a>
+</nav>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+<div class="hero-container">
+<img src="tt.jpg" class="profile-img">
+<h2>مرحبا بكم في موقعي الرسمي للشطرنج ♟</h2>
+<p>
+أنا أيمن، صانع محتوى شطرنج على YouTube.  
+أنشر فيديوهات تعليمية، مباريات، وتحليل مباريات احترافية.  
+يمكنك مشاهدة فيديوهاتي، اللعب معي، أو التواصل معي من هنا.
+</p>
+<div class="buttons">
+<a href="#videos" class="btn btn-primary">📺 مشاهدة الفيديوهات</a>
+<a href="#play" class="btn btn-secondary">♟ العب معي</a>
+<a href="#contact" class="btn btn-secondary">📩 تواصل معي</a>
+<a href="#quiz-section" class="btn btn-secondary">📝 اختبار قصير</a>
+<a href="#openings" class="btn btn-secondary">📖 أفضل افتتاحيات</a>
+</div>
+</div>
+</section>
+
+<!-- Videos -->
+<section class="section" id="videos">
+<h2>آخر فيديو</h2>
+<div class="video-container">
+<iframe width="560" height="315" src="https://www.youtube.com/embed/hFEAPsAfr3E" allowfullscreen></iframe>
+</div>
+</section>
+
+<!-- Play -->
+<section class="section" id="play">
+<h2>العب معي مباشرة</h2>
+<p>شاهد مباريات مباشرة على Lichess:</p>
+<div class="buttons">
+<a href="https://lichess.org/@/Ayman-B-20" target="_blank" class="btn btn-primary">Lichess Live</a>
+<a href="https://www.chess.com/member/ayman-good-game" target="_blank" class="btn btn-primary">Chess.com Live</a>
+</div>
+</section>
+
+<!-- Contact -->
+<section class="section" id="contact">
+<h2>تسجيل في الموقع</h2>
+<p>سجل بالإيميل ديالك باش توصلك آخر الفيديوهات ♟</p>
+<form class="email-form">
+<input type="email" placeholder="ادخل الايميل ديالك" required class="email-input"><br>
+<button type="submit" class="btn btn-primary">تسجيل</button>
+</form>
+<p>Email: aymanbouizgar@gmail.com</p>
+<p>YouTube: Ayman Chess</p>
+</section>
+
+<!-- Quiz -->
+<section class="section" id="quiz-section">
+<h2>اختبار قصير</h2>
+<div class="quiz-container">
+<div class="quiz-question">
+<p>1. ما هي الحركة الأساسية للملكة في الشطرنج؟</p>
+<ul class="quiz-options">
+<li><input type="radio" name="q1" value="خطأ"> تتحرك خطوة واحدة فقط</li>
+<li><input type="radio" name="q1" value="صحيح"> تتحرك بأي عدد من المربعات في أي اتجاه</li>
+<li><input type="radio" name="q1" value="خطأ"> تتحرك فقط قطريًا</li>
+</ul>
+</div>
+<div class="quiz-question">
+<p>2. ما هي افتتاحية الملك؟</p>
+<ul class="quiz-options">
+<li><input type="radio" name="q2" value="صحيح"> حركة e4 من الأبيض</li>
+<li><input type="radio" name="q2" value="خطأ"> حركة d3 من الأبيض</li>
+<li><input type="radio" name="q2" value="خطأ"> حركة a3 من الأبيض</li>
+</ul>
+</div>
+<button onclick="checkQuiz()" class="btn btn-primary">تحقق من الإجابات</button>
+<div id="xp-container"><div id="xp-bar">0 XP</div></div>
+<p id="quiz-result"></p>
+<div>
+<p>شارك التحدي مع أصدقائك:</p>
+<input type="text" id="share-link" readonly value="https://example.com/quiz">
+<button onclick="copyLink()" class="btn btn-secondary">نسخ الرابط</button>
+</div>
+</div>
+</section>
+
+<!-- Openings -->
+<section class="section" id="openings">
+<h2>أفضل افتتاحيات حسب المستوى</h2>
+<table>
+<thead>
+<tr><th>المستوى</th><th>الافتتاحية</th><th>الحركة الأساسية</th></tr>
+</thead>
+<tbody>
+<tr><td>مبتدئ</td><td>افتتاحية الملك</td><td>e4</td></tr>
+<tr><td>متوسط</td><td>افتتاحية الملكة الهندية</td><td>d4 Nf6 c4</td></tr>
+<tr><td>متقدم</td><td>إسبانية</td><td>e4 e5 Nf3 Nc6 Bb5</td></tr>
+<tr><td>خبير</td><td>سيسيل ديفنس</td><td>e4 c5</td></tr>
+</tbody>
+</table>
+</section>
+
+<footer>
+© 2026 Ayman Chess - جميع الحقوق محفوظة
+</footer>
+
+<script>
+// Email Form
+document.querySelector(".email-form").addEventListener("submit", function(e){
+e.preventDefault(); alert("تم التسجيل بنجاح ♟"); 
+});
+
+// Dark / Light Mode + Dynamic Button Colors
+const toggleBtn = document.getElementById('mode-toggle');
+toggleBtn.addEventListener('click',()=>{
+document.body.classList.toggle('dark-mode');
+document.body.classList.toggle('light-mode');
+
+// Button color transition
+document.querySelectorAll('.btn').forEach(btn=>{
+btn.style.transition='background 0.5s,color 0.5s';
+});
+});
+
+// Quiz Logic + XP + Animation
+let xp=0;
+function checkQuiz(){
+let score=0;
+const answers={q1:'صحيح',q2:'صحيح'};
+for(let q in answers){
+const selected=document.querySelector(`input[name="${q}"]:checked`);
+if(selected){
+if(selected.value===answers[q]){
+score++;
+xp+=10;
+// Animate piece
+selected.parentElement.style.animation='move-piece 0.5s';
+}
+}
+}
+document.getElementById('quiz-result').innerText=`نتيجتك: ${score} / 2`;
+document.getElementById('xp-bar').style.width=`${xp}%`;
+document.getElementById('xp-bar').innerText=`${xp} XP`;
+}
+
+// Copy Challenge Link
+function copyLink(){
+const link=document.getElementById('share-link');
+link.select();
+link.setSelectionRange(0,99999);
+document.execCommand("copy");
+alert("تم نسخ الرابط! شاركه مع أصدقائك ♟");
+}
+</script>
+</body>
+</html>
